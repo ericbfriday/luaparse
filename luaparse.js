@@ -1494,7 +1494,18 @@
   // Add identifier name to the current scope if it doesnt already exist.
   function scopeIdentifierName(name) {
     if (options.onLocalDeclaration) options.onLocalDeclaration(name);
-    scopes[scopeDepth][name] = true;
+    // Plain assignment of `__proto__` on a prototype-chained scope object
+    // invokes the inherited accessor instead of creating an own property,
+    // so a Lua local literally named `__proto__` would silently vanish
+    // from the dictionary. Object.defineProperty always creates an own
+    // data property regardless of inherited accessors.
+    if (Object.defineProperty) {
+      Object.defineProperty(scopes[scopeDepth], name, {
+        value: true, writable: true, enumerable: true, configurable: true
+      });
+    } else {
+      scopes[scopeDepth][name] = true;
+    }
   }
 
   // Add identifier to the current scope

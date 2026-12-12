@@ -5,7 +5,8 @@ Scope analysis for [luast][] trees — identify local and global identifiers.
 ## What is this?
 
 This package walks a luast syntax tree and determines which identifiers are
-local and which are global. It understands all Lua scoping rules: `local`
+local and which are global.
+It understands all Lua scoping rules: `local`
 declarations, function parameters, `for` loop variables, and nested block
 scopes.
 
@@ -39,14 +40,14 @@ Analyze scopes in a luast `Root` tree.
 
 Returns a `ScopeInfo` object:
 
-- `globals` — array of `Identifier` nodes that are global
-- `isLocal(node)` — returns `true` if the given `Identifier` node is local
+* `globals` — array of `Identifier` nodes that are global
+* `isLocal(node)` — returns `true` if the given `Identifier` node is local
 
 ## Related
 
-- [`@friday-friday/luast`](../luast) — tree specification and types
-- [`@friday-friday/luast-util-visit`](../luast-util-visit) — tree visitor
-- [`@friday-friday/luaparse`](../../) — Lua parser
+* [`@friday-friday/luast`](../luast) — tree specification and types
+* [`@friday-friday/luast-util-visit`](../luast-util-visit) — tree visitor
+* [`@friday-friday/luaparse`](../../) — Lua parser
 
 ## License
 

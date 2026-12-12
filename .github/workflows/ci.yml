@@ -45,9 +45,5 @@ jobs:
         with:
           node-version: ${{matrix.node}}
       - run: npm install --ignore-scripts
-      - name: Install and test each package
-        run: |
-          for d in packages/*/; do
-            echo "=== $d ==="
-            (cd "$d" && npm install --ignore-scripts && npm run build && npm run test-api)
-          done
+      - run: npm run build:packages
+      - run: npm run test:packages

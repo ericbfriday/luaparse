@@ -94,7 +94,7 @@ The following generic unist utilities **do** work with luast trees unchanged:
 `parse()` emits luast trees directly.
 
 The **original** luaparse AST format (still emitted by the upstream
-[fstirlitz/luaparse][] package) differs from luast in several ways:
+[fstirlitz/luaparse][luaparse] package) differs from luast in several ways:
 
 * type names are PascalCase (`IfStatement`), luast uses camelCase
   (`ifStatement`)
@@ -115,7 +115,7 @@ format.
 extend interface Node <: UnistNode {}
 ```
 
-All luast nodes inherit from unist's [Node][unist-node].
+All luast nodes inherit from unist’s [Node][unist-node].
 Every node has a `type` (non-empty string), and optionally `data` and
 `position`.
 
@@ -137,7 +137,7 @@ interface Root <: Node {
 
 * `body` contains the top-level statements
 * `comments` is an optional array of all comments in the source, in document
-  order (following esast's recommendation to only attach comments at the root)
+  order (following esast’s recommendation to only attach comments at the root)
 
 The `root` type name follows unist convention (all unist specs use `root` for
 the document root).
@@ -490,7 +490,7 @@ Represents `{ fieldlist }`.
 
 ### Literals
 
-All literals extend unist's [Literal][unist-literal] interface.
+All literals extend unist’s [Literal][unist-literal] interface.
 
 #### `stringLiteral`
 
@@ -640,7 +640,7 @@ The child-field registry is the single source of truth for which fields on
 each node type contain child nodes (as opposed to scalar data like `operator`
 or `name`).
 This registry powers `luast-util-visit` and any tooling that needs to
-enumerate a node's descendants.
+enumerate a node’s descendants.
 
 Each entry maps a node type to its child-bearing fields, in traversal order.
 Fields marked with `[]` contain arrays of nodes; unmarked fields contain a
@@ -725,7 +725,7 @@ All other child-bearing fields are **single nodes** (never arrays).
 
 ## Position
 
-luast uses unist's [Position][unist-position] and [Point][unist-point]
+luast uses unist’s [Position][unist-position] and [Point][unist-point]
 interfaces.
 
 ```idl
@@ -792,7 +792,7 @@ This follows the majority convention in the unist ecosystem
 ## Glossary
 
 See the [unist glossary][unist-glossary] but note the following deviating
-terms (identical to esast's deviations).
+terms (identical to esast’s deviations).
 
 ###### Child
 
@@ -817,10 +817,12 @@ and X and Y are both referenced in an array at a field on node Y.
   Lua.org, PUC-Rio.
 * **JSON**:
   [The JavaScript Object Notation (JSON) Data Interchange Format][json].
-  T. Bray. IETF.
+  T. Bray.
+  IETF.
 * **Web IDL**:
   [Web IDL][webidl].
-  C. McCormack. W3C.
+  C. McCormack.
+  W3C.
 
 <!-- Definitions -->
 
@@ -845,8 +847,6 @@ and X and Y are both referenced in an array at a field on node Y.
 [unified]: https://github.com/unifiedjs/unified
 
 [luaparse]: https://github.com/fstirlitz/luaparse
-
-[fstirlitz/luaparse]: https://github.com/fstirlitz/luaparse
 
 [lua]: https://www.lua.org
 

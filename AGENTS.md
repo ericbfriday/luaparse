@@ -1,13 +1,16 @@
-## Agent skills
+# Agent skills
 
-### Issue tracker
+## Issue tracker
 
-Issues are tracked in this repository's GitHub Issues. See `docs/agents/issue-tracker.md`.
+Issues are tracked in this repository’s GitHub Issues.
+See `docs/agents/issue-tracker.md`.
 
-### Triage labels
+## Triage labels
 
-Uses the default five canonical triage labels. See `docs/agents/triage-labels.md`.
+Uses the default five canonical triage labels.
+See `docs/agents/triage-labels.md`.
 
-### Domain docs
+## Domain docs
 
-Uses a single-context layout. See `docs/agents/domain.md`.
+Uses a single-context layout.
+See `docs/agents/domain.md`.

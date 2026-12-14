@@ -8,6 +8,7 @@ When making changes that affect published packages, add a changeset by running:
 npm run changeset
 ```
 
-Changeset files are consumed during `npm run version` and removed after version bumps are committed.
+Changeset files are consumed during `npm run version` and removed after version
+bumps are committed.
 
 [@changesets/cli]: https://github.com/changesets/changesets

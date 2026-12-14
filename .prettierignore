@@ -6,3 +6,5 @@ packages/*/node_modules/
 luaparse.js
 docs/
 test/*.html
+# Remark formats Markdown with the repository's lint rules.
+*.md

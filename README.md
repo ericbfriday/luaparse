@@ -20,7 +20,8 @@ the [unified][] / [syntax-tree][] pipeline:
 
 * **[LUAST-SPEC.md](./LUAST-SPEC.md)** — The luast tree specification.
   Defines every node type, the content model, the child-field registry, and
-  the position format. This is the primary contract for the ecosystem.
+  the position format.
+  This is the primary contract for the ecosystem.
 
 ## Usage
 
@@ -52,19 +53,20 @@ const tree = unified().use(luaParse, {luaVersion: '5.3'}).parse('local x = 1')
 **Migrating from the original luaparse?** `parse()` now emits luast trees:
 camelCase node types, unist `position` instead of `loc`/`range`, `root`
 instead of `Chunk`, and scope analysis via `luast-util-scope` instead of
-inline `isLocal`/`globals` annotations. Use
-[`luast-util-from-luaparse`](./packages/luast-util-from-luaparse) to convert
+inline `isLocal`/`globals` annotations.
+Use [`luast-util-from-luaparse`](./packages/luast-util-from-luaparse) to convert
 trees produced by the original `luaparse` package.
 
 ## Design summary
 
 luast follows the [esast][] precedent — the only programming-language AST in
-the unist ecosystem. Key choices:
+the unist ecosystem.
+Key choices:
 
 * **Named fields, not `children`** — `condition`, `body`, `left`, `right`
-  etc. are the canonical structural fields. A dedicated `luast-util-visit`
-  handles traversal. Generic `unist-util-is` and `unist-util-position` work
-  unchanged.
+  etc. are the canonical structural fields.
+  A dedicated `luast-util-visit` handles traversal.
+  Generic `unist-util-is` and `unist-util-position` work unchanged.
 * **`root` as root type** — not `Chunk`, for unist consistency.
 * **camelCase type names** — `ifStatement`, `binaryExpression`, matching the
   ecosystem majority.
@@ -98,10 +100,11 @@ The parser is hardened against denial-of-service inputs:
 This project is a rewrite and ecosystem extension of
 [luaparse](https://github.com/fstirlitz/luaparse), originally created by
 **Oskar Schöldström** ([oxy.fi](http://www.oxy.fi/)) as part of his
-bachelor's thesis at Arcada University of Applied Sciences.
+bachelor’s thesis at Arcada University of Applied Sciences.
 
 The core parser (`luaparse.js`) retains substantial portions of the original
-luaparse codebase. The unist-compliant luast ecosystem — the tree
+luaparse codebase.
+The unist-compliant luast ecosystem — the tree
 specification, utilities, and unified plugin — is new work by
 **Eric Friday**.
 
@@ -120,7 +123,8 @@ The original luaparse project acknowledged the following:
 ## License
 
 [MIT](./LICENSE) — Copyright (c) Oskar Schöldström 2012–2014 (original
-luaparse). Copyright (c) Eric Friday 2025 (luast ecosystem and rewrite).
+luaparse).
+Copyright (c) Eric Friday 2025 (luast ecosystem and rewrite).
 
 <!-- Definitions -->
 
